@@ -33,9 +33,10 @@ let s:purple       = '#c89dc1' " keywords / builtins / magenta
 let s:magenta2     = '#8e93de' " nvim identifiers / functions 
 let s:red          = '#ED5B5A' " errors / tags 
 let s:special_char = '#f7dc9c' " bright yellow / special chars 
-let s:diff_add     = '#29323b' 
-let s:diff_delete  = '#401f2d' 
-let s:diff_change  = '#0a1228' 
+let s:diff_add     = '#29323b'
+let s:diff_delete  = '#2b121b' " dark wine-red bg (readable with pink/peach fg)
+let s:error_bg     = '#2b121b'
+let s:diff_change  = '#0a1228'
  
 function! s:hi(group, fg, bg, attr) 
   let l:cmd = 'highlight ' . a:group 
@@ -70,10 +71,12 @@ call s:hi('StatusLineNC', s:comment,     s:bg,           'NONE')
 call s:hi('TabLine',      s:comment,     s:bg,           'NONE') 
 call s:hi('TabLineFill',  s:bg,          s:bg,           'NONE') 
 call s:hi('TabLineSel',   s:bg,          s:blue,         'bold') 
-call s:hi('Pmenu',        s:fg,          s:popup_bg,     'NONE') 
-call s:hi('PmenuSel',     s:orange,      s:hover,        'bold') 
-call s:hi('PmenuSbar',    '',            s:bg_1,         'NONE') 
-call s:hi('PmenuThumb',   '',            s:comment,      'NONE') 
+call s:hi('Pmenu',        s:fg,          s:bg_1,       'NONE')
+call s:hi('PmenuSel',     s:orange,      s:hover,      'bold')
+call s:hi('PmenuSbar',    s:bg_1,        s:bg_1,       'NONE')
+call s:hi('PmenuThumb',   s:bg_1,        s:bg_1,       'NONE')
+call s:hi('NormalFloat',  s:fg,          s:bg,         'NONE')
+call s:hi('FloatBorder',  s:blue,        s:bg,         'NONE')
 call s:hi('WildMenu',     s:fg,          s:hover,        'bold') 
 call s:hi('Directory',    s:blue,        '',             'bold') 
 call s:hi('Title',        s:blue,        '',             'bold') 
@@ -81,9 +84,9 @@ call s:hi('Question',     s:blue,        '',             'bold')
 call s:hi('MoreMsg',      s:blue,        '',             'bold') 
 call s:hi('ModeMsg',      s:orange,      '',             'bold') 
 call s:hi('WarningMsg',   s:yellow,      '',             'bold') 
-call s:hi('ErrorMsg',     s:red,         '',             'bold') 
-call s:hi('DiffAdd',      '',            s:diff_add,     'NONE') 
-call s:hi('DiffDelete',   s:red,         s:diff_delete,  'NONE') 
+call s:hi('ErrorMsg',     s:pink,        s:error_bg,     'bold')
+call s:hi('DiffAdd',      '',            s:diff_add,     'NONE')
+call s:hi('DiffDelete',   s:pink,        s:diff_delete,  'NONE')
 call s:hi('DiffChange',   '',            s:diff_change,  'NONE') 
 call s:hi('DiffText',     '',            s:selection_bg, 'NONE') 
  
@@ -120,5 +123,5 @@ call s:hi('Delimiter',    s:comment,      '', 'NONE')
 call s:hi('Debug',        s:red,          '', 'NONE') 
 call s:hi('Underlined',   s:blue,         '', 'underline') 
 call s:hi('Ignore',       s:comment,      '', 'NONE') 
-call s:hi('Error',        s:red,          '', 'bold') 
+call s:hi('Error',        s:pink,         s:error_bg, 'bold')
 call s:hi('Todo',         s:bg,           s:yellow, 'bold') 
